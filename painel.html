@@ -1,12 +1,78 @@
 <!doctype html>
-<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#080d18"><title>Painel Host — Anagrama Live</title><link rel="stylesheet" href="./style.css"></head>
-<body><div class="shell"><header class="topbar"><a class="brand" href="./"><span class="brand-mark">A</span><span>RDM <span style="color:var(--cyan)">PAINEL ANAGRAMA</span></span></a><nav class="toplinks"><a class="button-link" id="game-link" href="./" target="_blank" rel="noopener noreferrer">Abrir jogo</a></nav></header>
-<main class="page"><section class="intro"><div><span class="eyebrow">CONTROLE DA LIVE</span><h1>Painel Host</h1><p>Configure as fontes, inicie rodadas e use os poderes sem interromper o tabuleiro.</p></div><span class="status-chip"><i class="dot" id="panel-dot"></i><span id="room-name">Conectando…</span></span></section>
-<div class="panel-layout"><section class="panel control-card"><h2>Configuração da rodada</h2><div class="fields"><label class="field">Fonte das mensagens<select id="source-mode"><option value="tiktok">TikTok</option><option value="youtube">YouTube</option><option value="both">TikTok + YouTube</option></select></label><label class="field" id="tiktok-field">Usuário TikTok para fallback<input id="tiktok-user" placeholder="@usuario" autocomplete="off"></label><label class="field">Duração da rodada (segundos)<input id="duration" type="number" min="30" max="1800" value="180"></label><label class="field">Bônus de tempo (segundos)<input id="bonus" type="number" min="5" max="600" value="30"></label><label class="field full checkline"><input id="auto-start" type="checkbox"> Iniciar próxima rodada automaticamente</label></div>
-<div class="button-row"><button class="button primary" id="save">Salvar configurações</button><button class="button" id="start-round">Iniciar nova rodada</button></div><p class="feedback" id="settings-feedback" role="status"></p>
-<div class="fields" style="margin-top:20px"><label class="field" id="gift-time-field">Presente para adicionar tempo<input id="gift-time-name" placeholder="Nome exato do presente" autocomplete="off"></label><label class="field" id="gift-letter-field">Presente para revelar uma letra<input id="gift-letter-name" placeholder="Nome exato do presente" autocomplete="off"></label><label class="field" id="gift-word-field">Presente para revelar uma palavra<input id="gift-word-name" placeholder="Nome exato do presente" autocomplete="off"></label><label class="field" id="superchat-action-field">Ação do Super Chat<select id="superchat-action"><option value="none">Nenhuma</option><option value="time">Adicionar tempo</option><option value="letter">Revelar uma letra</option><option value="word">Revelar uma palavra</option></select></label><label class="field" id="superchat-min-field">Valor mínimo do Super Chat<input id="superchat-min" type="number" min="0" step="0.01" value="1"></label></div><p class="notice">Configure um presente TikTok diferente para cada poder; deixe o campo vazio para desativá-lo e use o nome exato recebido. O limite do Super Chat é comparado ao valor recebido, sem conversão de moeda; mantenha a mesma moeda da live.</p>
-<div class="field full" style="margin-top:16px"><span>Link da cena / OBS</span><div class="url-row"><input id="scene-url" readonly><button class="button small" id="copy-url">Copiar</button></div></div></section>
-<div class="sidebar"><section class="panel control-card"><h2>Poderes</h2><div class="power-row"><div><strong>Adicionar tempo</strong><p id="bonus-label">Acrescenta 30 segundos ao relógio.</p></div><button class="button primary small" id="add-time">+30s</button></div><div class="power-row"><div><strong>Revelar uma letra</strong><p>Escolhe uma letra de uma palavra ainda oculta.</p></div><button class="button small" id="reveal-letter">Revelar</button></div><div class="power-row"><div><strong>Revelar uma palavra</strong><p>Mostra uma resposta completa do tabuleiro.</p></div><button class="button danger small" id="reveal-word">Revelar</button></div><p class="feedback" id="action-feedback" role="status"></p><p class="notice" id="round-summary">Aguardando a primeira rodada.</p></section><section class="panel control-card"><h2>Conexões</h2><div class="source-status"><article><strong><i class="dot" id="tiktok-dot"></i>TikTok · <span id="tiktok-status">Aguardando</span></strong><p id="tiktok-detail">Abra o jogo no computador da live para ativar TikFinity.</p></article><article><strong><i class="dot" id="youtube-dot"></i>YouTube · <span id="youtube-status">Aguardando</span></strong><p id="youtube-detail">Streamer.bot local na porta 8080.</p></article></div><p class="notice">Deixe a página do jogo aberta no computador dos conectores. Ela lê as mensagens e eventos, mas não transmite o áudio/vídeo da live.</p></section></div></div>
-<section class="panel control-card" style="margin-top:18px"><h2>Teste manual</h2><form class="fields" id="manual-form"><label class="field">Palavra para testar<input id="manual-word" maxlength="28" autocomplete="off" placeholder="Digite uma palavra"></label><div class="field"><span>&nbsp;</span><button class="button primary" type="submit">Enviar teste</button></div></form><p class="feedback" id="test-feedback" role="status"></p></section>
-<details class="panel control-card" style="margin-top:18px"><summary style="cursor:pointer;font-weight:700">Ajuda e instruções (abrir/fechar)</summary><div style="margin-top:14px"><p class="notice">Forme palavras usando as letras disponíveis e envie somente a palavra no chat. Acentos não alteram a resposta; palavras repetidas não entram novamente na fila.</p><p class="notice">O jogo processa uma tentativa a cada 1,5 segundo e mostra acertos e erros com o avatar e a origem (TikTok ou YouTube). O campo “Teste manual” envia uma tentativa local pela mesma fila.</p><p class="notice">Para TikTok, mantenha o jogo aberto no computador da live com TikFinity. Para YouTube, conecte o Streamer.bot nesse mesmo computador. Mantenha a página do jogo aberta; o Painel Host e o tabuleiro sincronizam pela mesma sala, mesmo em abas separadas.</p></div></details>
-</main><footer class="footer">Anagrama Live · Painel Host</footer></div><script type="module" src="./panel.js"></script></body></html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#080d18">
+  <title>Painel Host — Anagrama Live</title>
+  <link rel="stylesheet" href="./style.css"><link rel="stylesheet" href="./live-ui.css">
+</head>
+<body>
+  <script>if (new URLSearchParams(location.search).get('embedded') === '1') document.body.classList.add('panel-embedded');</script>
+  <div class="shell">
+    <header class="topbar"><a class="brand" href="./"><span class="brand-mark">A</span><span>RDM <span style="color:var(--cyan)">PAINEL ANAGRAMA</span></span></a><nav class="toplinks"><a class="button-link" id="game-link" href="./" target="_blank" rel="noopener noreferrer">Abrir jogo</a></nav></header>
+    <main class="page">
+      <section class="intro panel-intro"><div><span class="eyebrow">CONTROLE DA LIVE</span><h1>Painel Host</h1><p>Controle a rodada sem sair do tabuleiro. O painel também pode ficar aberto sobre a tela do jogo.</p></div><span class="status-chip"><i class="dot" id="panel-dot"></i><span id="room-name">Conectando…</span></span></section>
+
+      <div class="panel-layout">
+        <section class="panel control-card">
+          <h2>Configuração da rodada</h2>
+          <div class="fields">
+            <label class="field">Fonte das mensagens<select id="source-mode"><option value="tiktok">TikTok</option><option value="youtube">YouTube</option><option value="both">TikTok + YouTube</option></select></label>
+            <label class="field" id="tiktok-field">Usuário TikTok para fallback<input id="tiktok-user" placeholder="@usuario" autocomplete="off"></label>
+            <label class="field">Duração da rodada (segundos)<input id="duration" type="number" min="30" max="1800" value="180"></label>
+            <label class="field">Bônus de tempo (segundos)<input id="bonus" type="number" min="5" max="600" value="30"></label>
+            <label class="field full checkline"><input id="auto-start" type="checkbox"> Modo automático: exibe o cronômetro e inicia a próxima rodada 10 s após o pódio</label>
+          </div>
+          <div class="button-row"><button class="button primary" id="save" type="button">Salvar configurações</button><button class="button" id="start-round" type="button">Iniciar rodada</button><button class="button" id="next-round" type="button" disabled>Próximo anagrama</button></div>
+          <p class="feedback" id="settings-feedback" role="status" aria-live="polite"></p>
+
+          <div class="fields powers-fields">
+            <label class="field" id="gift-time-field">Presente para adicionar tempo<input id="gift-time-name" placeholder="Nome exato do presente" autocomplete="off"></label>
+            <label class="field" id="gift-letter-field">Presente para revelar uma letra<input id="gift-letter-name" placeholder="Nome exato do presente" autocomplete="off"></label>
+            <label class="field" id="gift-word-field">Presente para revelar uma palavra<input id="gift-word-name" placeholder="Nome exato do presente" autocomplete="off"></label>
+            <label class="field" id="superchat-action-field">Ação do Super Chat<select id="superchat-action"><option value="none">Nenhuma</option><option value="time">Adicionar tempo</option><option value="letter">Revelar uma letra</option><option value="word">Revelar uma palavra</option></select></label>
+            <label class="field" id="superchat-min-field">Valor mínimo do Super Chat<input id="superchat-min" type="number" min="0" step="0.01" value="1"></label>
+          </div>
+          <p class="notice">Configure um presente TikTok diferente para cada poder; deixe vazio para desativá-lo e use o nome exato recebido. O limite do Super Chat é comparado ao valor/moeda recebidos, sem conversão.</p>
+          <div class="field full scene-link"><span>Link da cena / OBS</span><div class="url-row"><input id="scene-url" readonly><button class="button small" id="copy-url" type="button">Copiar</button></div></div>
+        </section>
+
+        <div class="sidebar">
+          <section class="panel control-card">
+            <h2>Poderes</h2>
+            <div class="power-row"><div><strong>Adicionar tempo</strong><p id="bonus-label">Acrescenta 30 segundos ao relógio.</p></div><button class="button primary small" id="add-time" type="button">+30s</button></div>
+            <div class="power-row"><div><strong>Revelar uma letra</strong><p>Escolhe uma letra de uma palavra ainda oculta.</p></div><button class="button small" id="reveal-letter" type="button">Revelar</button></div>
+            <div class="power-row"><div><strong>Revelar uma palavra</strong><p>Mostra uma resposta completa do tabuleiro.</p></div><button class="button danger small" id="reveal-word" type="button">Revelar</button></div>
+            <p class="feedback" id="action-feedback" role="status" aria-live="polite"></p><p class="notice" id="round-summary">Aguardando a primeira rodada.</p>
+          </section>
+
+          <section class="panel control-card">
+            <h2>Ranking de acertos</h2>
+            <label class="field">Período<select id="ranking-period"><option value="daily">Hoje</option><option value="weekly">Esta semana</option><option value="monthly">Este mês</option><option value="all">Tudo / histórico geral</option></select></label>
+            <div class="button-row"><button class="button primary" id="show-ranking" type="button">Exibir no jogo</button><button class="button" id="show-game" type="button">Voltar ao tabuleiro</button></div>
+            <div class="ranking-preview" id="ranking-preview"><p class="empty">Ainda sem acertos neste período.</p></div>
+          </section>
+
+          <section class="panel control-card">
+            <h2>Conexões</h2>
+            <div class="source-status">
+              <article><strong><i class="dot" id="tiktok-dot"></i>TikTok · <span id="tiktok-status">Aguardando</span></strong><p id="tiktok-detail">Abra o jogo no computador da live para ativar TikFinity.</p></article>
+              <article><strong><i class="dot" id="youtube-dot"></i>YouTube · <span id="youtube-status">Aguardando</span></strong><p id="youtube-detail">Streamer.bot local na porta 8080.</p></article>
+            </div>
+            <p class="notice">Mantenha a página do jogo aberta no computador dos conectores. Ela recebe mensagens, mas não transmite áudio/vídeo.</p>
+          </section>
+        </div>
+      </div>
+
+      <section class="panel control-card manual-card"><h2>Teste manual</h2><form class="fields" id="manual-form"><label class="field">Palavra para testar<input id="manual-word" maxlength="28" autocomplete="off" placeholder="Digite uma palavra"></label><div class="field"><span>&nbsp;</span><button class="button primary" type="submit">Enviar teste</button></div></form><p class="feedback" id="test-feedback" role="status" aria-live="polite"></p></section>
+
+      <details class="panel control-card panel-help"><summary>Ajuda e instruções (abrir/fechar)</summary><div class="help-copy">
+        <p class="notice">Forme palavras usando as letras disponíveis e envie somente a palavra no chat. Acentos não alteram a resposta; palavras repetidas não entram novamente na fila.</p>
+        <p class="notice">O jogo processa uma tentativa a cada 1,5 segundo e mostra acertos com avatar e origem TikTok ou YouTube. O teste manual consulta o gabarito sem modificar a rodada, a fila ou o ranking.</p>
+        <p class="notice">O ranking conta uma vez cada palavra correta da rodada; os filtros Hoje, Semana e Mês reiniciam por período, e Tudo preserva o histórico. Com automático ligado, o tabuleiro exibe o cronômetro e abre a próxima rodada 10 segundos após o pódio.</p>
+      </div></details>
+    </main>
+    <footer class="footer">Anagrama Live · Painel Host</footer>
+  </div>
+  <script type="module" src="./panel.js"></script>
+</body>
+</html>
